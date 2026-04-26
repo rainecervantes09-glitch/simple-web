@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <h1>Our Portfollio</h1>
+  <nav>
+    <button class="active" onclick="showPage('home',  this)">Home</button>
+    <button class="active" onclick="showPage('tools', this)">Tools</button>
+    <button class="active" onclick="showPage('about', this)">About Us</button>
+  </nav>
+</header>
+
+
+<!-- ═══ HOME PAGE ═══ -->
+<div id="home" class="page active">
+
+  <div class="home-hero">
+    <h2>Welcome to Our Simple Website</h2>
+    <p>This is our simple website page portfollio</p>
+    <p style="color: rgb(225, 14, 233);">Jonathan</p>
+    <p style="color: rgb(225, 14, 233);">Ced</p>
+    <p style="color: rgb(225, 14, 233);">Loraine</p>
+    <button onclick="showPage('tools', document.querySelectorAll('nav button')[1])">
+      Explore Tools
+    </button>
+  </div>
+
+  <div class="home-cards">
+    <div class="card">
+      <div class="icon"></div>
+      <h3>Unit Converter</h3>
+      <p>Convert length, weight, and temperature between different units.</p>
+    </div>
+    <div class="card">
+      <div class="icon"></div>
+      <h3>Password Generator</h3>
+      <p>Generate strong, random passwords with custom options.</p>
+    </div>
+    <div class="card">
+      <div class="icon"></div>
+      <h3>Text Analyzer</h3>
+      <p>Count words, characters, sentences, and estimate reading time.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© All rights reserved.</p>
+    <div class="social-links">
+      <a href="mailto:jonathan@email.com"> Email</a>
+      <a href="https://github.com"   target="_blank">GitHub</a>
+      <a href="" target="_blank">Contact no.</a>
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══ TOOLS PAGE ═══ -->
+<div id="tools" class="page">
+
+  <div class="tools-header">
+    <h2>Tools</h2>
+    <p>The three interactive tools.</p>
+  </div>
+
+  <div class="tools-grid">
+
+    <!-- Tool 1: Unit Converter -->
+    <div class="tool-box">
+      <div class="tool-box-header"> Unit Converter</div>
+      <div class="tool-box-body">
+        <input type="number" id="uc-val" placeholder="Enter value" oninput="convertUnit()"/>
+        <select id="uc-from" onchange="convertUnit()">
+          <optgroup label="Length">
+            <option value="m">Meters</option>
+            <option value="km">Kilometers</option>
+            <option value="mi">Miles</option>
+            <option value="ft">Feet</option>
+            <option value="cm">Centimeters</option>
+          </optgroup>
+          <optgroup label="Weight">
+            <option value="kg">Kilograms</option>
+            <option value="lb">Pounds</option>
+            <option value="g">Grams</option>
+          </optgroup>
+          <optgroup label="Temperature">
+            <option value="c">Celsius</option>
+            <option value="f">Fahrenheit</option>
+            <option value="k">Kelvin</option>
+          </optgroup>
+        </select>
+        <select id="uc-to" onchange="convertUnit()">
+          <optgroup label="Length">
+            <option value="m">Meters</option>
+            <option value="km">Kilometers</option>
+            <option value="mi">Miles</option>
+            <option value="ft">Feet</option>
+            <option value="cm">Centimeters</option>
+          </optgroup>
+          <optgroup label="Weight">
+            <option value="kg">Kilograms</option>
+            <option value="lb">Pounds</option>
+            <option value="g">Grams</option>
+          </optgroup>
+          <optgroup label="Temperature">
+            <option value="c">Celsius</option>
+            <option value="f">Fahrenheit</option>
+            <option value="k">Kelvin</option>
+          </optgroup>
+        </select>
+        <div class="result-box" id="uc-result">Result will appear here.</div>
+      </div>
+    </div>
+
+    <!-- Tool 2: Password Generator -->
+    <div class="tool-box">
+      <div class="tool-box-header"> Password Generator</div>
+      <div class="tool-box-body">
+        <label style="font-size:13px;">
+          Length: <strong id="pg-len-val">16</strong>
+        </label>
+        <input type="range" id="pg-len" min="6" max="32" value="16"
+               oninput="document.getElementById('pg-len-val').textContent=this.value"/>
+        <div class="cb-row">
+          <label><input type="checkbox" id="pg-up" checked/> Uppercase</label>
+          <label><input type="checkbox" id="pg-lo" checked/> Lowercase</label>
+          <label><input type="checkbox" id="pg-nu" checked/> Numbers</label>
+          <label><input type="checkbox" id="pg-sy"/>          Symbols</label>
+        </div>
+        <button onclick="generatePwd()">Generate Password</button>
+        <div class="pass-row">
+          <input type="text" id="pg-out" readonly placeholder="Click Generate…"/>
+          <button onclick="copyPwd()">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool 3: Text Analyzer -->
+    <div class="tool-box">
+      <div class="tool-box-header"> Text Analyzer</div>
+      <div class="tool-box-body">
+        <textarea id="ta-in" rows="6"
+          placeholder="Type or paste text here…"
+          oninput="analyzeText()"></textarea>
+        <div class="stats-row">
+          <div class="stat-cell"><strong id="ta-w">0</strong><span>Words</span></div>
+          <div class="stat-cell"><strong id="ta-c">0</strong><span>Characters</span></div>
+          <div class="stat-cell"><strong id="ta-s">0</strong><span>Sentences</span></div>
+          <div class="stat-cell"><strong id="ta-r">0s</strong><span>Read Time</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© All rights reserved.</p>
+    <div class="social-links">
+      <a href="mailto:jonathan@email.com"> Email</a>
+      <a href="https://github.com"   target="_blank">GitHub</a>
+      <a href="" target="_blank">Contact no.</a>
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div id="about" class="page">
+
+  <div class="about-header">
+    <h2>About Us</h2>
+    <p>Get to know the developer behind this website.</p>
+  </div>
+
+  <div class="about-content">
+    <div class="about-card">
+
+      <div class="about-top">
+        <div class="avatar">👤</div>
+        <h3>Jonathan</h3>
+        <p>BS Information Technology 2 Student</p>
+      </div>
+
+      <div class="about-body">
+        <div class="info-row">
+          <span>Name</span>
+          <span>Jonathan</span>
+        </div>
+        <div class="info-row">
+          <span>Age</span>
+          <span>34 years old</span>
+        </div>
+        <div class="info-row">
+          <span>Course</span>
+          <span>BS Information Technology</span>
+        </div>
+        <div class="info-row">
+          <span>Specialization</span>
+          <span>Cybersecurity</span>
+        </div>
+        <div class="info-row">
+          <span>School</span>
+          <span>Letran Manaoag</span>
+        </div>
+      </div>
+
+      <div class="hobbies-section">
+        <h4>Hobbies</h4>
+        <div class="chips">
+          <span class="chip"> Coding</span>
+          <span class="chip"> Cybersecurity</span>
+          <span class="chip"> Gaming</span>
+          <span class="chip"> Reading</span>
+          <span class="chip"> Music</span>
+          <span class="chip"> Coffee</span>
+        </div>
+      </div>
+
+      <div class="motto-section">
+        <h4>Personal Motto</h4>
+        <blockquote>
+          "Code is not just instructions for a machine —
+           it is a language of ideas that has the power to shape the world."
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="about-card">
+
+      <div class="about-top">
+        <div class="avatar">👤</div>
+        <h3>Lorraine Jane C. Jorta</h3>
+        <p>BS Information Technology 2 Student</p>
+      </div>
+
+      <div class="about-body">
+        <div class="info-row">
+          <span>Name</span>
+          <span>Lorraine</span>
+        </div>
+        <div class="info-row">
+          <span>Age</span>
+          <span>19 years old</span>
+        </div>
+        <div class="info-row">
+          <span>Course</span>
+          <span>BS Information Technology</span>
+        </div>
+        <div class="info-row">
+          <span>Specialization</span>
+          <span>Reading</span>
+        </div>
+        <div class="info-row">
+          <span>School</span>
+          <span>Letran Manaoag</span>
+        </div>
+      </div>
+
+      <div class="hobbies-section">
+        <h4>Hobbies</h4>
+        <div class="chips">
+          <span class="chip"> Reading Books</span>
+        </div>
+      </div>
+
+      <div class="motto-section">
+        <h4>Personal Motto</h4>
+        <blockquote>
+          "If that's the case then pencil case!."
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="about-card">
+
+      <div class="about-top">
+        <div class="avatar">👤</div>
+        <h3>Cedrick Bradford Alagdan</h3>
+        <p>BS Information Technology 2 Student</p>
+      </div>
+
+      <div class="about-body">
+        <div class="info-row">
+          <span>Name</span>
+          <span>Ced</span>
+        </div>
+        <div class="info-row">
+          <span>Age</span>
+          <span>19 years old</span>
+        </div>
+        <div class="info-row">
+          <span>Course</span>
+          <span>BS Information Technology</span>
+        </div>
+        <div class="info-row">
+          <span>Specialization</span>
+          <span>Modelling</span>
+        </div>
+        <div class="info-row">
+          <span>School</span>
+          <span>Letran Manaoag</span>
+        </div>
+      </div>
+
+      <div class="hobbies-section">
+        <h4>Hobbies</h4>
+        <div class="chips">
+          <span class="chip"> Building model kits</span>
+        </div>
+      </div>
+
+      <div class="motto-section">
+        <h4>Personal Motto</h4>
+        <blockquote>
+          "to fall is to once have soared."
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="about-card">
+
+      <div class="about-top">
+        <div class="avatar">👤</div>
+        <h3>Kalvin Cris Aquino</h3>
+        <p>BS Information Technology 2 Student</p>
+      </div>
+
+      <div class="about-body">
+        <div class="info-row">
+          <span>Name</span>
+          <span>Kalvs</span>
+        </div>
+        <div class="info-row">
+          <span>Age</span>
+          <span>20 years old</span>
+        </div>
+        <div class="info-row">
+          <span>Course</span>
+          <span>BS Information Technology</span>
+        </div>
+        <div class="info-row">
+          <span>Specialization</span>
+          <span>Having Fun</span>
+        </div>
+        <div class="info-row">
+          <span>School</span>
+          <span>Letran Manaoag</span>
+        </div>
+      </div>
+
+      <div class="hobbies-section">
+        <h4>Hobbies</h4>
+        <div class="chips">
+          <span class="chip">Cycling</span>
+        </div>
+      </div>
+
+      <div class="motto-section">
+        <h4>Personal Motto</h4>
+        <blockquote>
+          "kung ayaw mo sakin eh di sana hindi ka na huminga!."
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>© All rights reserved.</p>
+    <div class="social-media">
+      <a href="mailto:jonathan@email.com">Email</a>
+      <a href="https://github.com"   target="_blank">GitHub</a>
+      <a href="" target="_blank">Contact no.</a>
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+    </div>
+  </footer>
+</div>
+
+
+<script src="index.js"></script>
+</body>
+</html>
